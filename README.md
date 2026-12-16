@@ -8,3 +8,4 @@ Dự án lưu trữ các bài tập thực hành môn Bảo mật thông tin nâ
 
 ## Cấu trúc thư mục
 - `lab-01/`: Lập trình cơ bản với Python (`ex01`, `ex02`, `ex03`, `ex04`, `ex05`)
+- `lab-02/`: Mã hóa cổ điển với Python, Flask API & Web UI (`Caesar`, `Vigenère`, `Rail Fence`, `Playfair`, `Transposition`)
