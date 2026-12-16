@@ -35,12 +35,27 @@ class PlayFairCipher:
         plain_text = "".join(
             ch for ch in plain_text.upper().replace("J", "I") if ch.isalpha()
         )
+        if not plain_text:
+            return ""
         encrypted_text = ""
+        i = 0
 
-        for i in range(0, len(plain_text), 2):
-            pair = plain_text[i : i + 2]
-            if len(pair) == 1:
-                pair += "X"
+        while i < len(plain_text):
+            first = plain_text[i]
+            if i + 1 < len(plain_text):
+                second = plain_text[i + 1]
+                if first == second:
+                    # Chèn ký tự đệm 'X' (hoặc 'Q' nếu cặp là 'XX') giữa 2 ký tự giống nhau
+                    pad = "Q" if first == "X" else "X"
+                    pair = first + pad
+                    i += 1
+                else:
+                    pair = first + second
+                    i += 2
+            else:
+                pad = "Q" if first == "X" else "X"
+                pair = first + pad
+                i += 1
 
             row1, col1 = self.find_letter_coords(matrix, pair[0])
             row2, col2 = self.find_letter_coords(matrix, pair[1])
